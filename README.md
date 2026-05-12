@@ -7,12 +7,21 @@ Features:
 - Inspect product/detail pages, including variants when available
 - Print human-readable tables or JSON for agents/scripts
 
-## Install
+## Try without installing
 
-From GitHub with uv:
+Use `uvx` with the public HTTPS GitHub URL:
 
 ```bash
-uv tool install git+ssh://git@github.com/tumpaksewu/toko-cli.git
+uvx --from git+https://github.com/tumpaksewu/toko-cli.git toko --help
+uvx --from git+https://github.com/tumpaksewu/toko-cli.git toko search "iphone 17" --limit 10
+```
+
+## Install globally
+
+Install as a uv tool:
+
+```bash
+uv tool install git+https://github.com/tumpaksewu/toko-cli.git
 ```
 
 Then run:
@@ -21,10 +30,16 @@ Then run:
 toko --help
 ```
 
-For local development:
+SSH also works if you have GitHub SSH keys configured:
 
 ```bash
-git clone git@github.com:tumpaksewu/toko-cli.git
+uv tool install git+ssh://git@github.com/tumpaksewu/toko-cli.git
+```
+
+## Local development
+
+```bash
+git clone https://github.com/tumpaksewu/toko-cli.git
 cd toko-cli
 uv sync
 uv run toko --help
